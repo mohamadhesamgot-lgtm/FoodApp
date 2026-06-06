@@ -1,0 +1,38 @@
+{% extends 'food/base.html' %}
+
+{% block body %}
+
+{% for item in item_list %}
+
+<div class="row mb-4 align-items-center">
+
+    <div class="col-md-3">
+        {% if item.item_image %}
+            <img src="{{ item.item_image.url }}" style="width:200px; height:200px; object-fit:cover;">
+        {% else %}
+            <div style="width:200px; height:200px; background-color: #eee; display: flex; align-items: center; justify-content: center;">
+                No Image
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-6">
+        <h3>{{ item.item_name }}</h3>
+        <p>{{ item.item_desc }}</p>
+        <p>${{ item.item_price }}</p>
+    </div>
+
+    <div class="col-md-3 d-flex gap-2">
+        <a class="btn btn-success" href="{% url 'food:detail' item.id %}">
+            Details
+        </a>
+        <a class="btn btn-danger" href="{% url 'food:delete_item' item.id %}">
+            Delete
+        </a>
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

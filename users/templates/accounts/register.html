@@ -1,0 +1,45 @@
+{% extends 'food/base.html' %}
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow border-0 p-4">
+            <div class="card-body">
+                <h2 class="card-title text-center fw-bold mb-4">Create Account</h2>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text text-muted" style="font-size: 0.8rem;">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    
+                    <button type="submit" class="btn btn-success w-100 fw-bold py-2 mt-3 shadow-sm">Register</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <span class="text-muted small">Already have an account?</span>
+                    <a href="{% url 'login' %}" class="text-success small fw-medium text-decoration-none">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // این تکه کد کوچک تمام فیلدهای فرم جنگو را با کلاس‌های فرم بوت‌استرپ ۵ ست می‌کند
+    document.querySelectorAll('input').forEach(input => {
+        if(input.type !== 'checkbox' && input.type !== 'submit' && input.type !== 'hidden') {
+            input.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}

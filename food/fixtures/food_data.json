@@ -1,0 +1,42 @@
+[
+  {
+    "model": "food.Item",
+    "pk": 1,
+    "fields": {
+      "item_name": "Spaghetti Carbonara",
+      "item_desc": "Pasta with creamy egg sauce, pancetta, and parmesan.",
+      "item_price": 135000,
+      "item_image": "images/spaghetti_carbonara.avif"
+    }
+  },
+  {
+    "model": "food.Item",
+    "pk": 2,
+    "fields": {
+      "item_name": "French Fries",
+      "item_desc": "Crispy golden fries served with ketchup.",
+      "item_price": 45000,
+      "item_image": "images/fries.avif"
+    }
+  },
+  {
+    "model": "food.Item",
+    "pk": 3,
+    "fields": {
+      "item_name": "Margherita Pizza",
+      "item_desc": "Traditional pizza with mozzarella and basil.",
+      "item_price": 115000,
+      "item_image": "images/margherita.jpg"
+    }
+  },
+  {
+    "model": "food.Item",
+    "pk": 4,
+    "fields": {
+      "item_name": "Burrito",
+      "item_desc": "Delicious wrap with beef, rice, beans, and cheese.",
+      "item_price": 120000,
+      "item_image": "images/burrito.jpg"
+    }
+  }
+]

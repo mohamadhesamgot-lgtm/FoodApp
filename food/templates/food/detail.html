@@ -1,0 +1,41 @@
+{% extends 'food/base.html' %}
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-0 overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-5">
+                    {% if item.item_image %}
+                        <img src="{{ item.item_image.url }}" class="img-fluid" style="object-fit: cover; width: 100%; max-height: 300px;">
+                    {% else %}
+                        <div class="bg-secondary d-flex align-items-center justify-content-center h-100 text-white" style="min-height: 250px;">
+                            <i class="bi bi-egg-fried" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-7 d-flex align-items-center">
+                    <div class="card-body p-4">
+                        <span class="badge bg-success-subtle text-success mb-2 fw-semibold">Food Details</span>
+                        <h1 class="card-title fw-bold mb-3">{{ item.item_name }}</h1>
+                        <p class="card-text text-muted mb-4">{{ item.item_desc }}</p>
+                        
+                        <div class="d-flex align-items-center justify-content-between pt-3 border-top">
+                            <span class="h4 fw-bold text-success m-0">${{ item.item_price }}</span>
+                            
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'food:index' %}" class="btn btn-outline-secondary btn-sm fw-medium px-3">
+                                    Back
+                                </a>
+                                <a href="{% url 'food:delete_item' item.id %}" class="btn btn-danger btn-sm fw-medium px-3">
+                                    <i class="bi bi-trash3-fill me-1"></i> Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

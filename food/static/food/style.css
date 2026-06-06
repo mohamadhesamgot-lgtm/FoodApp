@@ -1,0 +1,13 @@
+/* تنظیم سایز فونت‌ها برای موبایل */
+@media (max-width: 576px) {
+    body {
+        font-size: 14px;
+    }
+    .card-title {
+        font-size: 1.5rem;
+    }
+    /* دکمه‌ها در موبایل عرض کامل بگیرن تا زدنشون راحت‌تر باشه */
+    .btn {
+        padding: 0.6rem 1rem;
+    }
+}
